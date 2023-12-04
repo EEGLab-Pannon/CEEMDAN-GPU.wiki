@@ -3,7 +3,7 @@ The GPU version of the Improved CEEMDAN algorithm was developed primarily for ex
 
 # Installation and compiling instructions
 ## HW/SW requirements
-Using our program assumes that you have an (i) **NVIDIA GPU card** in your computer (Pascal or newer architecture family; Compute Capability 6.0 or up) and (ii) the **CUDA SDK** (10.2 or later) installed. We have tested this implementation on Pascal (CC 6.1), Volta (CC 7.0) and Ampere (CC 8.0) architectures using CUDA versions 10.2 and 11. If you are using MATLAB, it is likely that CUDA is already installed. For details, see the next section.
+Using our program assumes that you have an (i) **NVIDIA GPU card** in your computer (Pascal or newer architecture family; Compute Capability 6.0 or up) and (ii) the **CUDA SDK** (10.2 or later) installed. We have tested this implementation on Pascal (CC 6.1), Volta (CC 7.0) and Ampere (CC 8.0) architectures using CUDA versions 10.2 and 11. If you are using MATLAB, it is likely that CUDA is already installed (for details, see the next section).
 
 ## Compiling in MATLAB
 Our implementation is using the MEXCUDA functionality of MATLAB that allows calling precompiled GPU code directly from a MATLBA script. You need to have the the Parallel Computing Toolbox installed in MATLAB to use this feature. Check with the gpuDevice MATLAB command whether the CUDA toolkit is installed (and if so, which version) and the details of your GPU card. Support for different GPU cards can be checked at the following two links:
