@@ -6,7 +6,7 @@ The CEEMDAN‐GPU implementation can be found in the source files **cudaICEEMDAN
 
 `nvcc -arch=sm_70 -Xcompiler -fopenmp -lcublas -lcusparse -lcurand ./main.cu ./cudaICEEMDAN.cu ./statistics.cu -o ceemdan_main`
 
-Notes: this command compiles to Volta architecture (CC 7.0). Should you have a different Compute Capability card, change the `-arch=sm_XX` option accordingly, e.g. `sm_80` for Ampere cards. 
+Notes: this command compiles to Volta architecture (CC 7.0). Should you have a different Compute Capability card, change the `-arch=sm_XX` option accordingly, e.g. `sm_80` for Ampere cards. The implementation uses the cuBLAS, cuSPARSE and cuRAND libraries and relies on OpenMP internally, hence the options `-Xcompiler -fopenmp -lcublas -lcusparse -lcurand`.
   
 ## Compiling in MATLAB
 ...
