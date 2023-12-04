@@ -1,11 +1,26 @@
-# Installation instructions
+# Installation and compiling instructions
 ## HW/SW requirements
 Using our program assumes that you have an (i) **NVIDIA GPU card** in your computer (Pascal or newer architecture family; Compute Capability 6.0 or up) and (ii) the **CUDA SDK** (10.2 or later) installed. We have tested this implementation on Pascal (CC 6.1), Volta (CC 7.0) and Ampere (CC 8.0) architectures using CUDA versions 10.2 and 11. 
 ## Compiling in standalone mode
-...
+The CEEMDAN‐GPU implementation can be found in the source files **cudaICEEMDAN.cu** and **statistics.cu**. These files must be compiled with your C/C++ program using the standard NVIDIA compiler. Assuming your program is in the file **main.cu**, the command for compiling is   
+
+`nvcc -arch=sm_70 -Xcompiler -fopenmp -lcublas -lcusparse -lcurand ./main.cu ./cudaICEEMDAN.cu ./statistics.cu -o ceemdan_main`
+
+Notes: this command compiles to Volta architecture (CC 7.0). Should you have a different Compute Capability card, change the `-arch=sm_XX` option accordingly, e.g. `sm_80` for Ampere cards. 
+  
 ## Compiling in MATLAB
 ...
 
 # Usage instructions
 ## Running the sample programs
+We have provided two sample C program files that demonstrate how to use the implementation. The program sample_synthetic_signal.cu creates and uses synthetic signals, while the file sample_binary_file.cu demonstrates how to read in a binary input data file generated in, say, MATLAB and process on the GPU.
+
+nvcc -arch=sm_70 -Xcompiler -fopenmp -lcublas -lcusparse -lcurand ./sample_synthetic_signal.cu ./cudaICEEMDAN.cu ./statistics.cu -o CUDA_ICEEMDAN 
+
 ## Executing from MATLAB 
+
+
+
+On Windows systems, we recommend using the Visual Studio or Visual Studio Code environment. Create a CUDA project, place the file from this project into the source directory and add them to the VS project. After setting the necessary project configuration parameters, the project can be built.
+
+We have also providing an implementation for direct execution from MATLAB. This can be downloaded from the folder [MatlabMEXCUDA](https://github.com/EEGLab-Pannon/CEEMDAN-GPU/blob/main/MatlabMEXCUDA).
