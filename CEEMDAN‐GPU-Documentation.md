@@ -41,10 +41,11 @@ TODO
 
 # Usage instructions
 ## Executing from MATLAB 
-
+The [launch.m] script illustrates how to use our code from MATLAB. This script first creates a synthetic signal, stores it in the variable `inputSignal`, calls the CUDA mex function `iceemdanCUDA_MexFun` and finally return the IMFs in variable `modes`. Then the script continues with loading a sample data file into `inputSignal`, running CEEMDAN again and storing the final results in `modes`. 
+loads a data file and stores it in the variable inputSignal. The 
 We have also providing an implementation for direct execution from MATLAB. This can be downloaded from the folder [MatlabMEXCUDA](https://github.com/EEGLab-Pannon/CEEMDAN-GPU/blob/main/MatlabMEXCUDA).
 
-## Running the sample programs
+## Running the sample CUDA programs
 We have provided two sample C program files that demonstrate how to use the implementation. The program sample_synthetic_signal.cu creates and uses synthetic signals, while the file sample_binary_file.cu demonstrates how to read in a binary input data file generated in, say, MATLAB and process on the GPU.
 
 nvcc -arch=sm_70 -Xcompiler -fopenmp -lcublas -lcusparse -lcurand ./sample_synthetic_signal.cu ./cudaICEEMDAN.cu ./statistics.cu -o CUDA_ICEEMDAN 
