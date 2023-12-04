@@ -7,6 +7,12 @@ The CEEMDAN‐GPU implementation can be found in the source files **cudaICEEMDAN
 `nvcc -arch=sm_70 -Xcompiler -fopenmp -lcublas -lcusparse -lcurand ./main.cu ./cudaICEEMDAN.cu ./statistics.cu -o ceemdan_main`
 
 Notes: this command compiles to Volta architecture (CC 7.0). Should you have a different Compute Capability card, change the `-arch=sm_XX` option accordingly, e.g. `sm_80` for Ampere cards. The implementation uses the cuBLAS, cuSPARSE and cuRAND libraries and relies on OpenMP internally, hence the options `-Xcompiler -fopenmp -lcublas -lcusparse -lcurand`.
+
+Compiling on Linux requires the presence of the gcc/g++ compilers. On Windows systems, we recommend using the Visual Studio or Visual Studio Code environment. For the two sample programs we created pre-compiled binary versions that should execute from the command line without problems. See below under 'Usage instructions' for details of this.
+
+Create a CUDA project, place the file from this project into the source directory and add them to the VS project. After setting the necessary project configuration parameters, the project can be built.
+
+TODO
   
 ## Compiling in MATLAB
 ...
@@ -21,6 +27,6 @@ nvcc -arch=sm_70 -Xcompiler -fopenmp -lcublas -lcusparse -lcurand ./sample_synth
 
 
 
-On Windows systems, we recommend using the Visual Studio or Visual Studio Code environment. Create a CUDA project, place the file from this project into the source directory and add them to the VS project. After setting the necessary project configuration parameters, the project can be built.
+
 
 We have also providing an implementation for direct execution from MATLAB. This can be downloaded from the folder [MatlabMEXCUDA](https://github.com/EEGLab-Pannon/CEEMDAN-GPU/blob/main/MatlabMEXCUDA).
