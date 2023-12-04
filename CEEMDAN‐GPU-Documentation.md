@@ -1,6 +1,15 @@
 # Installation and compiling instructions
 ## HW/SW requirements
 Using our program assumes that you have an (i) **NVIDIA GPU card** in your computer (Pascal or newer architecture family; Compute Capability 6.0 or up) and (ii) the **CUDA SDK** (10.2 or later) installed. We have tested this implementation on Pascal (CC 6.1), Volta (CC 7.0) and Ampere (CC 8.0) architectures using CUDA versions 10.2 and 11. 
+
+## Compiling in MATLAB
+
+[GPU Computing Requirements in Older Versions of MATLAB](https://www.mathworks.com/help/parallel-computing/gpu-computing-requirements.html?searchHighlight=gpu%20support%20by%20release&s_tid=srchtitle_support_results_1_gpu%2520support%2520by%2520release#)
+
+[GPU Support by Release](https://www.mathworks.com/help/releases/R2021b/parallel-computing/gpu-support-by-release.html)
+
+
+
 ## Compiling in standalone mode
 The CEEMDAN‐GPU implementation can be found in the source files **cudaICEEMDAN.cu** and **statistics.cu**. These files must be compiled with your C/C++ program using the standard NVIDIA compiler. Assuming your program is in the file **main.cu**, the command for compiling is   
 
@@ -14,8 +23,6 @@ Create a CUDA project, place the file from this project into the source director
 
 TODO
   
-## Compiling in MATLAB
-...
 
 # Usage instructions
 ## Running the sample programs
