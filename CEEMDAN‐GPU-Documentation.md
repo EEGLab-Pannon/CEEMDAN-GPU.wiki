@@ -18,7 +18,7 @@ In Line 2, change the path to match the location of the folders storing the CUDA
 
 `setenv("MW_NVCC_PATH","C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v11.4\bin")`
 
-In Line 3, change the CUDA architecture version -- compute_80 and sm_80 below -- to match your card, as well as the CUDA library path. 
+In Line 3, change the CUDA architecture version -- currently compute_80 and sm_80 -- to match your card, as well as the CUDA library path. 
 
 `mexcuda 'NVCCFLAGS=-gencode=arch=compute_80,code=sm_80' '-LC:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v11.4\lib\x64' -lcublas -lcusparse -lcurand iceemdanCUDA_MexFun.cu cudaICEEMDAN.cu statistics.cu`
 
