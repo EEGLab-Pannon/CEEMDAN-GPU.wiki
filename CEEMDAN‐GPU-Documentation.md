@@ -14,11 +14,11 @@ Our implementation is using the MEXCUDA functionality of MATLAB that allows call
 
 Go to the [MatlabMEXCUDA](https://github.com/EEGLab-Pannon/CEEMDAN-GPU/tree/main/MatlabMEXCUDA) folder and open the [launch.m](https://github.com/EEGLab-Pannon/CEEMDAN-GPU/blob/main/MatlabMEXCUDA/launch.m) script. Check lines 2-3 for CUDA-related parameters. 
 
-In Line 2, change the path to match the location of the folders storing the CUDA toolki binaries.  
+In Line 2, change the path to match the location of the folders storing the CUDA toolkit binaries.  
 
 `setenv("MW_NVCC_PATH","C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v11.4\bin")`
 
-In Line 3, change the CUDA architecture version -- currently compute_80 and sm_80 -- to match your card, as well as the CUDA library path. 
+In Line 3, change the CUDA architecture version -- currently compute_80 and sm_80 -- to match your card, as well as the CUDA library path (`-LC:...`). 
 
 `mexcuda 'NVCCFLAGS=-gencode=arch=compute_80,code=sm_80' '-LC:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v11.4\lib\x64' -lcublas -lcusparse -lcurand iceemdanCUDA_MexFun.cu cudaICEEMDAN.cu statistics.cu`
 
