@@ -7,3 +7,5 @@ Using our program assumes that you have an (i) **NVIDIA GPU card** in your compu
 ...
 
 # Usage instructions
+## Running the sample programs
+## Executing from MATLAB 
