@@ -15,16 +15,18 @@ Our implementation is using the MEXCUDA functionality of MATLAB that allows call
 Go to the [MatlabMEXCUDA](https://github.com/EEGLab-Pannon/CEEMDAN-GPU/tree/main/MatlabMEXCUDA) folder and open the [launch.m](https://github.com/EEGLab-Pannon/CEEMDAN-GPU/blob/main/MatlabMEXCUDA/launch.m) script. Check lines 2-3 for CUDA-related parameters. 
 
 In Line 2, change the path to match the location of the folders storing the CUDA toolki binaries.  
+
 `setenv("MW_NVCC_PATH","C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v11.4\bin")`
 
-In Line 3, change the CUDA architecture version to match your card -- compute_80 and sm_80 below -- as wells as the CUDA library path. 
+In Line 3, change the CUDA architecture version -- compute_80 and sm_80 below -- to match your card, as well as the CUDA library path. 
+
 `mexcuda 'NVCCFLAGS=-gencode=arch=compute_80,code=sm_80' '-LC:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v11.4\lib\x64' -lcublas -lcusparse -lcurand iceemdanCUDA_MexFun.cu cudaICEEMDAN.cu statistics.cu`
 
-
+This is all to set, the rest will be taken care of by MATLAB.
 
 
 ## Compiling in standalone mode
-The CEEMDAN‐GPU implementation can be found in the source files **cudaICEEMDAN.cu** and **statistics.cu**. These files must be compiled with your C/C++ program using the standard NVIDIA compiler. Assuming your program is in the file **main.cu**, the command for compiling is   
+If you want to use our implementation without MATLAB, asa command line program or embedded into another C/C++ program, follow the next steps. The CEEMDAN‐GPU implementation can be found in the source files **cudaICEEMDAN.cu** and **statistics.cu**. These files must be compiled with your C/C++ program using the standard NVIDIA compiler. Assuming your program is in the file **main.cu**, the command for compiling is   
 
 `nvcc -arch=sm_70 -Xcompiler -fopenmp -lcublas -lcusparse -lcurand ./main.cu ./cudaICEEMDAN.cu ./statistics.cu -o ceemdan_main`
 
@@ -38,15 +40,18 @@ TODO
   
 
 # Usage instructions
+## Executing from MATLAB 
+
+We have also providing an implementation for direct execution from MATLAB. This can be downloaded from the folder [MatlabMEXCUDA](https://github.com/EEGLab-Pannon/CEEMDAN-GPU/blob/main/MatlabMEXCUDA).
+
 ## Running the sample programs
 We have provided two sample C program files that demonstrate how to use the implementation. The program sample_synthetic_signal.cu creates and uses synthetic signals, while the file sample_binary_file.cu demonstrates how to read in a binary input data file generated in, say, MATLAB and process on the GPU.
 
 nvcc -arch=sm_70 -Xcompiler -fopenmp -lcublas -lcusparse -lcurand ./sample_synthetic_signal.cu ./cudaICEEMDAN.cu ./statistics.cu -o CUDA_ICEEMDAN 
 
-## Executing from MATLAB 
 
 
 
 
 
-We have also providing an implementation for direct execution from MATLAB. This can be downloaded from the folder [MatlabMEXCUDA](https://github.com/EEGLab-Pannon/CEEMDAN-GPU/blob/main/MatlabMEXCUDA).
+
