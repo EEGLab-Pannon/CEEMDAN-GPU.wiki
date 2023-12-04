@@ -1,3 +1,6 @@
+# Introduction
+The GPU version of the Improved CEEMDAN algorithm was developed primarily for execution from MATLAB scripts to speed up the otherwise very long MATLAB runs. However, our implementation is also usable from the command line or within a C/C++ program via function calls. Information for all these use cases are given below. 
+
 # Installation and compiling instructions
 ## HW/SW requirements
 Using our program assumes that you have an (i) **NVIDIA GPU card** in your computer (Pascal or newer architecture family; Compute Capability 6.0 or up) and (ii) the **CUDA SDK** (10.2 or later) installed. We have tested this implementation on Pascal (CC 6.1), Volta (CC 7.0) and Ampere (CC 8.0) architectures using CUDA versions 10.2 and 11. 
